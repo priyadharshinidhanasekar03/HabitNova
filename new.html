@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HabitNova Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark-bg: #121826;
+      --card-bg: #1E2537;
+      --accent: #4FC3F7;
+      --accent-light: #81D4FA;
+      --text-light: #E0E0E0;
+      --text-dark: #A0A0A0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+    body {
+      background-color: var(--dark-bg);
+      color: var(--text-light);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #1A2030;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sidebar h1 {
+      font-size: 20px;
+      color: var(--accent);
+      margin-bottom: 40px;
+    }
+    .sidebar a {
+      display: block;
+      color: var(--text-light);
+      text-decoration: none;
+      padding: 10px 0;
+      font-weight: 500;
+    }
+    .sidebar a.active { color: var(--accent); font-weight: 700; }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 20px 40px;
+      overflow-y: auto;
+    }
+
+    .habit-card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .habit-info h2 { font-size: 24px; margin-bottom: 8px; }
+    .habit-info p { color: var(--text-dark); font-size: 14px; }
+
+    .streak {
+      font-size: 32px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Activity map */
+    .activity-map {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .activity-grid div {
+      width: 30px;
+      height: 30px;
+      background-color: #2B3348;
+      border-radius: 6px;
+    }
+    .activity-grid div.completed { background-color: var(--accent); }
+
+    /* Stats panel */
+    .stats-panel {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .stat { display: flex; justify-content: space-between; font-size: 16px; }
+    .stat-value { font-weight: 700; color: var(--accent); }
+
+    /* Recent history */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    table th, table td {
+      padding: 12px 15px;
+      text-align: left;
+    }
+    table th { background-color: #1A2030; color: var(--text-dark); }
+    table td { color: var(--text-light); border-bottom: 1px solid #2B3348; }
+
+    /* Buttons */
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--accent);
+      color: var(--dark-bg);
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <h1>HabitNova</h1>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="calender.html">Calendar</a>
+      <a href="last page.html">Analytics</a>
+    </div>
+    <div>
+      <a href="#">Settings</a>
+      <a href="#" style="color: #F15C5C;" onclick="logout()">Logout</a>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="main">
+    <!-- Habit Card -->
+    <div class="habit-card">
+      <div class="habit-info">
+        <span style="background-color:#2B3348; padding:2px 6px; border-radius:6px; font-size:12px;">Active Habit</span>
+        <h2>Daily Meditation</h2>
+        <p>You're doing great! Keep this momentum going to reach your next milestone in 6 days.</p>
+      </div>
+      <div class="streak">24<br>Days</div>
+    </div>
+
+    <!-- Activity Map -->
+    <div class="activity-map">
+      <h3>Activity Map (Last 30 Days)</h3>
+      <div class="activity-grid" id="activityGrid">
+        <!-- JavaScript will populate -->
+      </div>
+    </div>
+
+    <!-- Stats Panel -->
+    <div class="stats-panel">
+      <div class="stat"><span>Longest Streak</span> <span class="stat-value">42 Days</span></div>
+      <div class="stat"><span>Monthly Success</span> <span class="stat-value">92%</span></div>
+      <div class="stat"><span>Total Sessions</span> <span class="stat-value">128</span></div>
+      <button class="btn">Log Completion</button>
+    </div>
+
+    <!-- Recent History -->
+    <h3>Recent History</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Time Logged</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>May 30, 2024</td>
+          <td>Completed</td>
+          <td>07:15 AM</td>
+          <td>Felt very focused today.</td>
+        </tr>
+        <tr>
+          <td>May 29, 2024</td>
+          <td>Completed</td>
+          <td>08:30 AM</td>
+          <td>Quick session before work.</td>
+        </tr>
+        <tr>
+          <td>May 28, 2024</td>
+          <td>Missed</td>
+          <td>-</td>
+          <td>Woke up late, forgot schedule.</td>
+        </tr>
+        <tr>
+          <td>May 27, 2024</td>
+          <td>Completed</td>
+          <td>07:45 AM</td>
+          <td>Great outdoor session.</td>
+        </tr>
+        <tr>
+          <td>May 26, 2024</td>
+          <td>Completed</td>
+          <td>09:00 AM</td>
+          <td>Extended session, 20 mins.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // Check if logged in
+    const token = localStorage.getItem("token");
+    if (!token) {
+        window.location.href = "splash.html";
+    }
+
+    // Populate activity grid dynamically
+    const activityGrid = document.getElementById('activityGrid');
+    const days = 30; // last 30 days
+    const completedDays = [1,2,3,4,5,7,8,9,10,12,13,14,15,16,18,19,20,21,22,24,25,26,27,28,30]; // example completed
+    for(let i=1; i<=days; i++){
+      const cell = document.createElement('div');
+      if(completedDays.includes(i)) cell.classList.add('completed');
+      activityGrid.appendChild(cell);
+    }
+
+    // Logout function
+    function logout() {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        localStorage.removeItem("name");
+        window.location.href = "splash.html";
+    }
+  </script>
+
+</body>
+</html>
